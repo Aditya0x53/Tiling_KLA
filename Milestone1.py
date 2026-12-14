@@ -1,18 +1,17 @@
 import json
 import math
 
+
 def solve(data):
     care = data['care_areas']
     a = data['side']
-    
-    dx = 1.5 * a              
-    cen = math.sqrt(3) * a     
+    dx = 1.5 * a
+    cen = math.sqrt(3) * a
     visit = set()
     output = []
 
     for c in care:
         x, y, w, h = c[0], c[1], c[2], c[3]
-        
         cols = math.ceil(w / dx) + 1
         rows = math.ceil(h / cen) + 1
 
@@ -29,6 +28,7 @@ def solve(data):
                         output.append(list(pt))
 
     return output
+
 
 with open('Milestone1_input.json', 'r') as file:
     data = json.load(file)
