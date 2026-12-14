@@ -17,15 +17,10 @@ def solve(data):
             for j in range(X):
                 cx=x+a+(math.sqrt(3)/math.sqrt(math.sqrt(3)))*i*dx
                 cy=y+cen/2+j*cen
-                dy=y-cen/2+j*cen
-                while dy<y+h:
-                    dy=y-cen/2+j*cen
-                    cx=round(cx,6)
-                    cy=round(cy,6)
-                    dy=round(dy,6)
-                output.append([cx,dy])
-            if x<=cx and x+a>=cx and y<=cy and y-h>=cy:
-                continue    
+                dy=y-j*cen/2+j*cen
+                cx=round(cx,6)
+                cy=round(cy,6)
+                dy=round(dy,6)
             output.append([cx,cy])
             output.append([cx,dy])
 
@@ -39,10 +34,3 @@ for i in range(len(data)):
     output.append(solve(data[i]))
 with open('output.json','w') as file:
     json.dump(output,file)
-    
-
-
-
-
-
-
